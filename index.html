@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.5); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+        color: #ff4d6d;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .yes-button {
+        background: #ff4d6d;
+        color: white;
+        margin-right: 10px;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(255,77,109,0.7); }
+        70% { box-shadow: 0 0 0 20px rgba(255,77,109,0); }
+        100% { box-shadow: 0 0 0 0 rgba(255,77,109,0); }
+    }
+
+    .no-button {
+        background: #ccc;
+        color: #333;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: floatUp 4s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(100vh) scale(1);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh) scale(1.5);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Bubbleeee 💕 Will you be my Valentine? 💖</h1>
+    <button class="yes-button" onclick="handleYesClick()">Yes 😍</button>
+    <button class="no-button" onclick="handleNoClick()">No 🙄</button>
+</div>
+
+<script>
+let messageIndex = 0;
+const messages = [
+    "Are you sure? 🥺",
+    "Think again 😢",
+    "Pleaseeee 💔",
+    "Don’t break my heart 😭",
+    "Last chance 😶‍🌫️",
+    "Okay… but I’ll still wait 💘"
+];
+
+function handleNoClick() {
+    const noButton = document.querySelector('.no-button');
+    const yesButton = document.querySelector('.yes-button');
+
+    noButton.textContent = messages[messageIndex];
+    messageIndex = (messageIndex + 1) % messages.length;
+
+    const currentSize = parseFloat(
+        window.getComputedStyle(yesButton).fontSize
+    );
+    yesButton.style.fontSize = `${currentSize * 1.4}px`;
+}
+
+function handleYesClick() {
+    document.body.innerHTML = `
+        <div class="card">
+            <h1>I knew it! 💞😍</h1>
+            <p>You just made my day 💖</p>
+            <h2>Happy Valentine’s Day 🌹</h2>
+        </div>
+    `;
+}
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}, 300);
+</script>
+
+</body>
+</html>
